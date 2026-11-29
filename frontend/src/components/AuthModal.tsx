@@ -3,6 +3,7 @@ import type { FC, FormEvent } from 'react';
 import type { AuthResponseDto, LoginRequestDto, RegisterRequestDto } from '../types';
 import { login, register } from '../services/api';
 import { getAttributionPayload, trackEvent } from '../utils/analytics';
+import { LockIcon } from './Icons';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -243,20 +244,23 @@ export const AuthModal: FC<AuthModalProps> = ({
             </div>
 
             {isRegister && (
-              <p className="form-hint" style={{ marginTop: '0.5rem' }}>
-                🔒 <strong>Proteção LGPD:</strong> arquivos CSV enviados são expurgados automaticamente em até 24h. Ao criar sua conta, você concorda com os{' '}
-                {onOpenLegalModal ? (
-                  <button
-                    type="button"
-                    className="btn-link text-xs"
-                    onClick={onOpenLegalModal}
-                  >
-                    Termos de Uso e Política de Privacidade
-                  </button>
-                ) : (
-                  <strong>Termos de Uso e Política de Privacidade</strong>
-                )}
-                .
+              <p className="form-hint form-hint-with-icon" style={{ marginTop: '0.5rem' }}>
+                <LockIcon size={13} />{' '}
+                <span>
+                  <strong>Proteção LGPD:</strong> arquivos CSV enviados são expurgados automaticamente em até 24h. Ao criar sua conta, você concorda com os{' '}
+                  {onOpenLegalModal ? (
+                    <button
+                      type="button"
+                      className="btn-link text-xs"
+                      onClick={onOpenLegalModal}
+                    >
+                      Termos de Uso e Política de Privacidade
+                    </button>
+                  ) : (
+                    <strong>Termos de Uso e Política de Privacidade</strong>
+                  )}
+                  .
+                </span>
               </p>
             )}
           </div>

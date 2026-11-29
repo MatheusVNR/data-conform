@@ -3,6 +3,19 @@ import type { DragEvent, FC } from 'react';
 import { getErpPreset, PLAN_LIMITS, PlanTierLabels } from '../types';
 import type { ErpPresetConfig, PlanLimitsConfig, PlanTier } from '../types';
 import { trackEvent } from '../utils/analytics';
+import {
+  ArrowRightIcon,
+  DownloadIcon,
+  FileSpreadsheetIcon,
+  FileTextIcon,
+  InfoIcon,
+  LayersIcon,
+  LockIcon,
+  PlayIcon,
+  ScaleIcon,
+  ShieldCheckIcon,
+  XIcon,
+} from './Icons';
 
 interface FileUploaderProps {
   onUpload: (file: File) => Promise<void>;
@@ -199,19 +212,19 @@ export const FileUploader: FC<FileUploaderProps> = ({
       <div className="uploader-toolbar">
         <div className="uploader-limits-pills">
           <span className="limit-pill" title="Formatos de arquivo aceitos pelo motor de validação">
-            📄 Formatos: <strong>.CSV</strong> ou <strong>.TXT</strong>
+            <FileTextIcon size={13} /> Formatos: <strong>.CSV</strong> ou <strong>.TXT</strong>
           </span>
           <span className="limit-pill" title="Tamanho máximo individual permitido pelo seu plano atual">
-            ⚖️ Máx: <strong>{limits.maxFileSizeMb} MB / arquivo</strong>
+            <ScaleIcon size={13} /> Máx: <strong>{limits.maxFileSizeMb} MB / arquivo</strong>
           </span>
           <span className="limit-pill" title="Quantidade máxima de arquivos que podem ser anexados simultaneamente">
-            📚 Lote: <strong>Até {limits.maxConcurrentFiles} arquivos</strong>
+            <LayersIcon size={13} /> Lote: <strong>Até {limits.maxConcurrentFiles} arquivos</strong>
           </span>
           <span
             className="limit-pill"
             title="Proteção de privacidade LGPD: arquivos CSV brutos são removidos automaticamente do servidor em até 24 horas"
           >
-            🔒 LGPD: <strong>Expurgo em 24h</strong>
+            <LockIcon size={13} /> LGPD: <strong>Expurgo em 24h</strong>
           </span>
         </div>
 
@@ -222,7 +235,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
               className="btn btn-outline btn-xs"
               onClick={onOpenRules}
             >
-              🛡️ Escopo de Auditoria
+              <ShieldCheckIcon size={13} /> Escopo de Auditoria
             </button>
           )}
           <button
@@ -231,7 +244,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
             onClick={handleDownloadSampleCsv}
             title={`Baixar planilha modelo de referência para ${erpPreset.systemName}`}
           >
-            ⬇ Modelo {erpPreset.systemName}
+            <DownloadIcon size={13} /> Modelo {erpPreset.systemName}
           </button>
           <button
             type="button"
@@ -240,7 +253,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
             disabled={disabled || uploading}
             title={`Carregar imediatamente arquivo de teste com registros válidos e com falhas para ${erpPreset.systemName}`}
           >
-            ⚡ Testar com Amostra
+            <PlayIcon size={12} /> Testar com Amostra
           </button>
         </div>
       </div>
@@ -323,14 +336,17 @@ export const FileUploader: FC<FileUploaderProps> = ({
                 e.stopPropagation();
                 void handleLoadDemoData();
               }}
-              title={`Carregar arquivo de demonstração oficial do ${erpPreset.systemName}`}
+              title={`Carregar arquivo de demonstração de referência do ${erpPreset.systemName}`}
             >
-              ⚡ Testar com Amostra do {erpPreset.systemName}
+              <PlayIcon size={13} /> Testar com Amostra do {erpPreset.systemName}
             </button>
           </div>
 
-          <p className="dropzone-quick-hint">
-            💡 Sem planilha em mãos? Clique em <strong>Testar com Amostra</strong> para validar dados pré-configurados do {erpPreset.systemName} instantaneamente.
+          <p className="dropzone-quick-hint inline-icon-label">
+            <InfoIcon size={14} />{' '}
+            <span>
+              Sem planilha em mãos? Clique em <strong>Testar com Amostra</strong> para validar dados de referência do {erpPreset.systemName}.
+            </span>
           </p>
         </div>
       </div>
@@ -344,7 +360,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
               className="btn btn-primary btn-xs"
               onClick={onOpenPlans}
             >
-              🚀 Fazer Upgrade de Plano
+              Fazer Upgrade de Plano <ArrowRightIcon size={13} />
             </button>
           )}
         </div>
@@ -370,7 +386,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
             {selectedFiles.map((file: File, index: number) => (
               <div key={`${file.name}-${index}`} className="file-preview-bar">
                 <div className="file-preview-info">
-                  <span className="file-icon">📊</span>
+                  <span className="file-icon"><FileSpreadsheetIcon size={15} /></span>
                   <span className="file-preview-name">{file.name}</span>
                   <span className="file-preview-size">({formatFileSize(file.size)})</span>
                 </div>
@@ -381,7 +397,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
                   onClick={() => handleRemoveFile(index)}
                   disabled={uploading}
                 >
-                  ✕ Remover
+                  <XIcon size={12} /> Remover
                 </button>
               </div>
             ))}

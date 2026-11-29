@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { FC } from 'react';
+import { LockIcon, MessageSquareIcon } from './Icons';
 
 interface LegalPrivacyModalProps {
   isOpen: boolean;
@@ -53,7 +54,9 @@ export const LegalPrivacyModal: FC<LegalPrivacyModalProps> = ({ isOpen, onClose,
 
         <div className="modal-body">
           <div className="rules-intro-banner">
-            <strong>🔒 Política Transparente de Retenção e Expurgo de Dados (LGPD — Lei nº 13.709/2018)</strong>
+            <strong className="inline-icon-label">
+              <LockIcon size={15} /> Política Transparente de Retenção e Expurgo de Dados (LGPD — Lei nº 13.709/2018)
+            </strong>
             <p>
               <strong>1. Arquivo CSV/TXT bruto:</strong> utilizado exclusivamente em streaming para gerar a auditoria e <strong>expurgado fisicamente do armazenamento efêmero em até 24 horas</strong> (ou imediatamente ao clicar em <em>Excluir</em> no arquivo ou projeto).
               <br />
@@ -145,7 +148,7 @@ export const LegalPrivacyModal: FC<LegalPrivacyModalProps> = ({ isOpen, onClose,
                 onOpenSupport();
               }}
             >
-              💬 Abrir Canal de Suporte / LGPD
+              <MessageSquareIcon size={15} /> Abrir Canal de Suporte / LGPD
             </button>
           )}
           <button type="button" className="btn btn-primary" onClick={onClose}>

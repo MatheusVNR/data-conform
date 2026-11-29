@@ -2,6 +2,16 @@ import { useState } from 'react';
 import type { FC } from 'react';
 import type { AuthResponseDto, WorkspaceDto } from '../types';
 import { PlanTierLabels } from '../types';
+import {
+  ClipboardListIcon,
+  LayersIcon,
+  MenuIcon,
+  MessageSquareIcon,
+  MoonIcon,
+  ShieldCheckIcon,
+  SunIcon,
+  XIcon,
+} from './Icons';
 
 interface NavbarProps {
   activeWorkspace: WorkspaceDto | null;
@@ -118,9 +128,9 @@ export const Navbar: FC<NavbarProps> = ({
             type="button"
             className="nav-link-btn"
             onClick={onOpenFeedbackModal}
-            title="Enviar sugestão de melhoria ou solicitar novo template de ERP"
+            title="Canal de suporte técnico, dúvidas comerciais e sugestões"
           >
-            💬 Feedback
+            Suporte & Feedback
           </button>
 
           <div className="nav-divider" />
@@ -144,7 +154,7 @@ export const Navbar: FC<NavbarProps> = ({
             title={theme === 'dark' ? 'Alternar para Modo Claro' : 'Alternar para Modo Noturno'}
             aria-label="Alternar tema visual"
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
           </button>
 
           <div className="auth-user-section">
@@ -191,7 +201,7 @@ export const Navbar: FC<NavbarProps> = ({
             title={theme === 'dark' ? 'Modo Claro' : 'Modo Noturno'}
             aria-label="Alternar tema visual"
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
           </button>
 
           <button
@@ -200,7 +210,7 @@ export const Navbar: FC<NavbarProps> = ({
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
           >
-            {isMobileMenuOpen ? '✕' : '☰'}
+            {isMobileMenuOpen ? <XIcon size={17} /> : <MenuIcon size={17} />}
           </button>
         </div>
       </div>
@@ -246,7 +256,7 @@ export const Navbar: FC<NavbarProps> = ({
                 onOpenRulesModal();
               }}
             >
-              <span>🛡️ Governança & Regras Fiscais</span>
+              <span className="inline-icon-label"><ShieldCheckIcon size={15} /> Governança & Regras Fiscais</span>
             </button>
 
             <button
@@ -257,7 +267,7 @@ export const Navbar: FC<NavbarProps> = ({
                 onOpenPlanModal();
               }}
             >
-              <span>★ Planos & Capacidade</span>
+              <span className="inline-icon-label"><LayersIcon size={15} /> Planos & Capacidade</span>
               {currentUser && activeWorkspace && <span className="badge badge-info">{planName}</span>}
             </button>
 
@@ -270,7 +280,7 @@ export const Navbar: FC<NavbarProps> = ({
                   onOpenAuditModal();
                 }}
               >
-                <span>📋 Trilha de Auditoria</span>
+                <span className="inline-icon-label"><ClipboardListIcon size={15} /> Trilha de Auditoria</span>
               </button>
             )}
 
@@ -282,7 +292,7 @@ export const Navbar: FC<NavbarProps> = ({
                 onOpenFeedbackModal();
               }}
             >
-              <span>💬 Sugerir Melhoria / Feedback</span>
+              <span className="inline-icon-label"><MessageSquareIcon size={15} /> Suporte & Feedback</span>
             </button>
           </div>
 

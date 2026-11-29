@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { FC } from 'react';
 import type { ImportProjectDto } from '../types';
+import {
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  CheckIcon,
+  FolderIcon,
+  SlidersIcon,
+  XIcon,
+} from './Icons';
 
 interface ProjectListProps {
   projects: ImportProjectDto[];
@@ -83,10 +91,12 @@ export const ProjectList: FC<ProjectListProps> = ({
         </div>
       ) : projects.length === 0 ? (
         <div className="empty-state card">
-          <div className="empty-icon">🗂️</div>
-          <h3>Comece sua primeira homologação em 3 passos simples</h3>
+          <div className="empty-icon">
+            <FolderIcon size={24} />
+          </div>
+          <h3>Comece sua primeira homologação em 3 passos</h3>
           <p>
-            Crie um projeto escolhendo o seu ERP de destino para liberar os dicionários oficiais e modelos prontos de planilha.
+            Crie um projeto escolhendo o seu ERP de destino para carregar os perfis de referência e modelos prontos de planilha.
           </p>
 
           <div className="onboarding-steps-grid">
@@ -118,7 +128,7 @@ export const ProjectList: FC<ProjectListProps> = ({
             className="btn btn-primary"
             onClick={onOpenCreateProject}
           >
-            🚀 Criar Primeiro Projeto Agora
+            Criar Primeiro Projeto <ArrowRightIcon size={15} />
           </button>
         </div>
       ) : (
@@ -133,8 +143,8 @@ export const ProjectList: FC<ProjectListProps> = ({
                 onClick={() => onSelectProject(proj)}
               >
                 <div className="project-card-header">
-                  <span className="target-system-badge">
-                    ⚙️ {proj.targetSystem || 'Padrão CSV'}
+                  <span className="target-system-badge inline-icon-label">
+                    <SlidersIcon size={12} /> {proj.targetSystem || 'Padrão CSV'}
                   </span>
                   <span className="file-count-badge">
                     {proj.filesCount} {proj.filesCount === 1 ? 'arquivo' : 'arquivos'}
@@ -164,7 +174,7 @@ export const ProjectList: FC<ProjectListProps> = ({
                         disabled={deletingId === proj.id}
                         onClick={() => setProjectToDelete(proj)}
                       >
-                        ✕ Excluir
+                        <XIcon size={12} /> Excluir
                       </button>
                     )}
                     <button
@@ -172,7 +182,7 @@ export const ProjectList: FC<ProjectListProps> = ({
                       className={`btn btn-xs ${isSelected ? 'btn-primary' : 'btn-secondary'}`}
                       onClick={() => onSelectProject(proj)}
                     >
-                      {isSelected ? '✓ Ativo' : 'Selecionar'}
+                      {isSelected ? <><CheckIcon size={12} /> Ativo</> : 'Selecionar'}
                     </button>
                   </div>
                 </div>
@@ -197,7 +207,9 @@ export const ProjectList: FC<ProjectListProps> = ({
           <div className="modal-card modal-delete-confirm-card">
             <div className="modal-header">
               <div className="modal-delete-title-row">
-                <span className="modal-delete-icon">⚠️</span>
+                <span className="modal-delete-icon">
+                  <AlertTriangleIcon size={18} />
+                </span>
                 <div>
                   <h3>Excluir Projeto de Importação</h3>
                   <span className="modal-subtitle-inline">Esta ação é irreversível</span>
@@ -237,8 +249,11 @@ export const ProjectList: FC<ProjectListProps> = ({
                 </div>
               </div>
 
-              <div className="delete-warning-note">
-                ⚠️ A exclusão deste projeto removerá permanentemente todos os lotes de arquivos anexados e seus respectivos laudos técnicos de auditoria. O evento será registrado na trilha de auditoria corporativa.
+              <div className="delete-warning-note inline-icon-label">
+                <AlertTriangleIcon size={15} />
+                <span>
+                  A exclusão deste projeto removerá permanentemente todos os lotes de arquivos anexados e seus respectivos laudos técnicos de auditoria. O evento será registrado na trilha de auditoria corporativa.
+                </span>
               </div>
             </div>
 

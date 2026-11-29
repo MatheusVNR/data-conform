@@ -308,7 +308,7 @@ describe('ChangePlanModal — Validação de Captura Comercial e Ciclo Stripe', 
     );
 
     expect(screen.getByText(/Renovação automática cancelada/i)).toBeInTheDocument();
-    const portalBtn = screen.getByRole('button', { name: /Gerenciar Faturas \/ Cartão/i });
+    const portalBtn = screen.getByRole('button', { name: /Gerenciar Faturas e Cartão/i });
     await userEvent.click(portalBtn);
     expect(mockCreateBillingPortalSession).toHaveBeenCalledWith(
       cancellingWorkspace.id,

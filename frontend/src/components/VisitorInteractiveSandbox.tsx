@@ -4,6 +4,7 @@ import type { ValidationIssueDto, ValidationReportDto } from '../types';
 import { getErpPreset } from '../types';
 import { isValidBrazilianDocument } from '../utils/documentValidator';
 import { trackEvent } from '../utils/analytics';
+import { ArrowRightIcon, FileTextIcon } from './Icons';
 
 interface VisitorInteractiveSandboxProps {
   initialErpKey?: string | null;
@@ -964,7 +965,7 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
     <section id="sandbox" className="visitor-sandbox-section">
       <div className="sandbox-header-bar">
         <div>
-          <span className="sandbox-eyebrow">⚡ DEMONSTRAÇÃO INTERATIVA (ZERO SETUP)</span>
+          <span className="sandbox-eyebrow">AMBIENTE INTERATIVO DE VALIDAÇÃO</span>
           <h2>Simulador de Homologação Ao Vivo</h2>
           <p className="section-subtitle">
             Selecione um ERP abaixo ou carregue uma amostra da sua própria planilha CSV para inspecionar erros fiscais e cadastrais instantaneamente no navegador.
@@ -1105,7 +1106,7 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
               onOpenReportModal(report, scenario.erpKey);
             }}
           >
-            📄 Abrir Laudo Completo & Testar PDF
+            <FileTextIcon size={15} /> Abrir Laudo Completo e PDF
           </button>
           <button
             type="button"
@@ -1118,7 +1119,7 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
               onOpenRegister();
             }}
           >
-            🚀 Auditar Minhas Planilhas Reais
+            Auditar Minhas Planilhas Reais <ArrowRightIcon size={15} />
           </button>
         </div>
       </div>

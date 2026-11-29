@@ -59,6 +59,17 @@ import type {
 } from './types';
 import { ERP_PRESETS, getErpPreset, PENDING_CHECKOUT_STORAGE_KEY, PLAN_LIMITS, PlanTierLabels } from './types';
 import { initAttributionTracker, trackEvent } from './utils/analytics';
+import {
+  ArrowRightIcon,
+  ArrowUpIcon,
+  CheckIcon,
+  DownloadIcon,
+  FileSpreadsheetIcon,
+  LayersIcon,
+  ShieldCheckIcon,
+  SlidersIcon,
+  XIcon,
+} from './components/Icons';
 import './App.css';
 
 interface PendingCheckoutData {
@@ -580,8 +591,9 @@ export const App: FC = () => {
       <main className="main-content">
         {alert && (
           <div className={`alert-toast alert-${alert.type}`} role="alert">
-            <span className="alert-toast-content">
-              {alert.type === 'success' ? '✓ ' : '✕ '} {alert.text}
+            <span className="alert-toast-content inline-icon-label">
+              {alert.type === 'success' ? <CheckIcon size={15} /> : <XIcon size={15} />}
+              <span>{alert.text}</span>
             </span>
             <button
               type="button"
@@ -624,7 +636,7 @@ export const App: FC = () => {
                     className="btn btn-primary"
                     onClick={() => handleOpenAuth('register')}
                   >
-                    🚀 Criar Conta Corporativa Gratuita
+                    Criar Conta Corporativa Gratuita <ArrowRightIcon size={15} />
                   </button>
                   <button
                     type="button"
@@ -638,26 +650,30 @@ export const App: FC = () => {
                     className="btn btn-outline"
                     onClick={() => setIsRulesOpen(true)}
                   >
-                    🛡️ Ver Garantias de Conformidade
+                    <ShieldCheckIcon size={15} /> Garantias de Conformidade
                   </button>
                 </div>
               </div>
 
               <div className="visitor-hero-metrics-card">
                 <span className="visitor-metrics-tag">Plano Starter Gratuito ao Cadastrar</span>
-                <h3>Pronto para testar em 30 segundos</h3>
+                <h3>Pronto para auditar em 30 segundos</h3>
                 <ul className="visitor-metrics-list">
                   <li>
-                    <strong>✓ Ambiente Isolado:</strong> Organização exclusiva com trilha de auditoria própria
+                    <span className="feat-check"><CheckIcon size={14} /></span>
+                    <span><strong>Ambiente Isolado:</strong> Organização exclusiva com trilha de auditoria própria</span>
                   </li>
                   <li>
-                    <strong>✓ Perfis de Referência:</strong> Modelos prontos para TOTVS, SAP, Senior, Sankhya, Omie e ContaAzul
+                    <span className="feat-check"><CheckIcon size={14} /></span>
+                    <span><strong>Perfis de Referência:</strong> Modelos prontos para TOTVS, SAP, Senior, Sankhya, Omie e ContaAzul</span>
                   </li>
                   <li>
-                    <strong>✓ Diagnóstico Instantâneo:</strong> Laudo interativo com cópia rápida e exportação CSV
+                    <span className="feat-check"><CheckIcon size={14} /></span>
+                    <span><strong>Diagnóstico Instantâneo:</strong> Laudo interativo com cópia rápida e exportação CSV</span>
                   </li>
                   <li>
-                    <strong>✓ Zero Exposição & LGPD:</strong> Isolamento por cliente e expurgo físico do CSV bruto em 24h
+                    <span className="feat-check"><CheckIcon size={14} /></span>
+                    <span><strong>Zero Exposição e LGPD:</strong> Isolamento por cliente e expurgo físico do CSV bruto em 24h</span>
                   </li>
                 </ul>
                 <button
@@ -729,7 +745,7 @@ export const App: FC = () => {
                           }}
                           title={`Baixar planilha modelo de referência para ${preset.systemName}`}
                         >
-                          ⬇ Baixar Modelo CSV
+                          <DownloadIcon size={13} /> Baixar Modelo CSV
                         </button>
                         <button
                           type="button"
@@ -739,7 +755,7 @@ export const App: FC = () => {
                             document.getElementById('sandbox')?.scrollIntoView?.({ behavior: 'smooth' });
                           }}
                         >
-                          ⚡ Testar no Simulador ↑
+                          Testar no Simulador <ArrowUpIcon size={13} />
                         </button>
                       </div>
                     </div>
@@ -771,10 +787,10 @@ export const App: FC = () => {
                     </p>
                   </div>
                   <ul className="plan-features-list">
-                    <li><span className="feat-check">✓</span><span>5 validações de arquivos por mês</span></li>
-                    <li><span className="feat-check">✓</span><span>Até 500 linhas e 5 MB por planilha</span></li>
-                    <li><span className="feat-check">✓</span><span>10 presets de ERP + 18 regras fiscais/chaves</span></li>
-                    <li><span className="feat-check">✓</span><span>Laudo preliminar em PDF e amostra CSV</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>5 validações de arquivos por mês</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>Até 500 linhas e 5 MB por planilha</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>10 presets de ERP + 18 regras fiscais/chaves</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>Laudo preliminar em PDF e amostra CSV</span></li>
                   </ul>
                   <div className="plan-card-action">
                     <button
@@ -797,10 +813,10 @@ export const App: FC = () => {
                     </p>
                   </div>
                   <ul className="plan-features-list">
-                    <li><span className="feat-check">✓</span><span>500 validações de arquivos por mês</span></li>
-                    <li><span className="feat-check">✓</span><span>Até 15.000 linhas e 25 MB por planilha</span></li>
-                    <li><span className="feat-check">✓</span><span>Laudo Executivo PDF Oficial (sem marca d'água) c/ Termo de Aceite</span></li>
-                    <li><span className="feat-check">✓</span><span>Exportação CSV integral e trilha de auditoria</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>500 validações de arquivos por mês</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>Até 15.000 linhas e 25 MB por planilha</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>Laudo Executivo PDF Oficial (sem marca d'água) c/ Termo de Aceite</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>Exportação CSV integral e trilha de auditoria</span></li>
                   </ul>
                   <div className="plan-card-action">
                     <button
@@ -822,10 +838,10 @@ export const App: FC = () => {
                     </p>
                   </div>
                   <ul className="plan-features-list">
-                    <li><span className="feat-check">✓</span><span>10.000 validações de arquivos por mês</span></li>
-                    <li><span className="feat-check">✓</span><span>Até 1.000.000 de linhas e 50 MB por planilha</span></li>
-                    <li><span className="feat-check">✓</span><span>Lotes de até 10 arquivos simultâneos</span></li>
-                    <li><span className="feat-check">✓</span><span>Múltiplos Workspaces isolados por cliente</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>10.000 validações de arquivos por mês</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>Até 1.000.000 de linhas e 50 MB por planilha</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>Lotes de até 10 arquivos simultâneos</span></li>
+                    <li><span className="feat-check"><CheckIcon size={14} /></span><span>Múltiplos Workspaces isolados por cliente</span></li>
                   </ul>
                   <div className="plan-card-action">
                     <button
@@ -855,7 +871,7 @@ export const App: FC = () => {
                     className="hero-edit-ws-link"
                     onClick={() => setIsWorkspaceModalOpen(true)}
                   >
-                    ⚙ Gerenciar / Renomear
+                    <SlidersIcon size={12} /> Gerenciar / Renomear
                   </button>
                 </div>
                 <div className="hero-title-row">
@@ -872,13 +888,13 @@ export const App: FC = () => {
 
                 <div className="hero-quick-badges">
                   <span className="hero-cap-pill">
-                    ⚡ Até {activePlanLimits.maxRowsPerFile.toLocaleString('pt-BR')} linhas/arquivo
+                    <FileSpreadsheetIcon size={13} /> Até {activePlanLimits.maxRowsPerFile.toLocaleString('pt-BR')} linhas/arquivo
                   </span>
                   <span className="hero-cap-pill">
-                    📦 Até {activePlanLimits.maxFileSizeMb} MB/arquivo
+                    <SlidersIcon size={13} /> Até {activePlanLimits.maxFileSizeMb} MB/arquivo
                   </span>
                   <span className="hero-cap-pill">
-                    📚 Lote de até {activePlanLimits.maxConcurrentFiles} arquivos simultâneos
+                    <LayersIcon size={13} /> Lote de até {activePlanLimits.maxConcurrentFiles} arquivos simultâneos
                   </span>
                 </div>
               </div>
@@ -898,7 +914,7 @@ export const App: FC = () => {
                       className="btn btn-sm btn-upgrade"
                       onClick={() => setIsPlanOpen(true)}
                     >
-                      {activePlanLabel === 'Starter' ? '🚀 Fazer Upgrade' : 'Ver Planos'}
+                      {activePlanLabel === 'Starter' ? 'Fazer Upgrade' : 'Ver Planos'}
                     </button>
                   </div>
 
@@ -1040,7 +1056,7 @@ export const App: FC = () => {
               Resumo Contratual
             </button>
             <button type="button" className="footer-link-btn" onClick={() => setIsFeedbackOpen(true)}>
-              💬 Suporte & Atendimento
+              Suporte & Atendimento
             </button>
           </div>
         </div>

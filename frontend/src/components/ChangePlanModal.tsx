@@ -11,6 +11,16 @@ import {
   getBillingConfig,
 } from '../services/api';
 import { trackEvent, getAttributionPayload } from '../utils/analytics';
+import {
+  ArrowDownIcon,
+  ArrowRightIcon,
+  CheckIcon,
+  CreditCardIcon,
+  InfoIcon,
+  LockIcon,
+  MessageSquareIcon,
+  ReceiptIcon,
+} from './Icons';
 
 export { PENDING_CHECKOUT_STORAGE_KEY };
 
@@ -490,7 +500,9 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
           {isAuthenticated && workspace?.cancelAtPeriodEnd && (
             <div className="visitor-auth-callout" role="status">
               <div>
-                <strong>⏳ Renovação automática cancelada</strong>
+                <strong className="inline-icon-label">
+                <InfoIcon size={15} /> Renovação automática cancelada
+              </strong>
                 <p>
                   Os recursos do plano <strong>{currentPlanLabel}</strong> permanecem liberados
                   {formattedExpiryDate ? ` até ${formattedExpiryDate}` : ' até o encerramento do período vigente'}, retornando automaticamente ao plano gratuito Starter após essa data sem novas cobranças.
@@ -503,7 +515,7 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                   disabled={loading}
                   onClick={handleOpenBillingPortal}
                 >
-                  🧾 Gerenciar Faturas / Cartão
+                  <ReceiptIcon size={15} /> Gerenciar Faturas e Cartão
                 </button>
               )}
             </div>
@@ -512,7 +524,9 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
           {isAuthenticated && workspace?.hasActiveSubscription && !workspace.cancelAtPeriodEnd && (
             <div className="visitor-auth-callout">
               <div>
-                <strong>💳 Assinatura corporativa gerenciada via Stripe</strong>
+                <strong className="inline-icon-label">
+                  <CreditCardIcon size={15} /> Assinatura corporativa gerenciada via Stripe
+                </strong>
                 <p>
                   Consulte recibos fiscais, altere o cartão de crédito cadastrado ou gerencie sua assinatura diretamente no portal seguro da Stripe.
                 </p>
@@ -523,7 +537,7 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                 disabled={loading}
                 onClick={handleOpenBillingPortal}
               >
-                🧾 Gerenciar Faturas / Cartão
+                <ReceiptIcon size={15} /> Gerenciar Faturas e Cartão
               </button>
             </div>
           )}
@@ -541,7 +555,7 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                       onOpenSupport();
                     }}
                   >
-                    💬 Abrir Canal de Suporte e Atendimento
+                    <MessageSquareIcon size={14} /> Abrir Canal de Suporte e Atendimento
                   </button>
                 </div>
               )}
@@ -577,7 +591,7 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                   <ul className="plan-features-list">
                     {plan.features.map((feat: string) => (
                       <li key={feat}>
-                        <span className="feat-check">✓</span>
+                        <span className="feat-check"><CheckIcon size={14} /></span>
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -585,7 +599,9 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
 
                   <div className="plan-card-action">
                     {isCurrent ? (
-                      <span className="badge badge-completed plan-current-badge">✓ Plano Atual Ativo</span>
+                      <span className="badge badge-completed plan-current-badge">
+                        <CheckIcon size={13} /> Plano Atual Ativo
+                      </span>
                     ) : isSelected ? (
                       <button
                         type="button"
@@ -602,7 +618,11 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                           }
                         }}
                       >
-                        {plan.key !== 'Starter' ? '💳 Assinar via Stripe' : '⬇ Solicitar Downgrade'}
+                        {plan.key !== 'Starter' ? (
+                          <><CreditCardIcon size={14} /> Assinar via Stripe</>
+                        ) : (
+                          <><ArrowDownIcon size={14} /> Solicitar Downgrade</>
+                        )}
                       </button>
                     ) : (
                       <button
@@ -638,7 +658,7 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                   onClick={handleProceedToStripe}
                   disabled={loading}
                 >
-                  💳 Ir para Checkout Seguro ({selectedPlan})
+                  <CreditCardIcon size={15} /> Ir para Checkout Seguro ({selectedPlan})
                 </button>
               ) : (
                 <button
@@ -674,9 +694,9 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
               ) : (
                 <div className="churn-survey-box">
                   <div className="churn-survey-header">
-                    <strong>💬 Sentiremos sua falta! Ajude-nos a melhorar:</strong>
+                    <strong>Motivo do cancelamento (opcional)</strong>
                     <span className="churn-survey-sub">
-                      Qual foi o principal motivo para optar pelo cancelamento?
+                      Seu retorno ajuda nossa equipe a evoluir a plataforma:
                     </span>
                   </div>
 
@@ -752,7 +772,7 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                       disabled={loading}
                       onClick={() => setConfirmCancel(false)}
                     >
-                      ✓ Manter Meu Plano Ativo
+                      <CheckIcon size={14} /> Manter Meu Plano Ativo
                     </button>
                     <button
                       type="button"
@@ -772,8 +792,11 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
           {isAuthenticated && workspace && selectedPlan !== 'Starter' && !isSelectedCurrent && (
             <div className="stripe-checkout-notice">
               <div className="stripe-security-info">
-                <span>
-                  🔒 <strong>Checkout 100% Seguro via Stripe:</strong> Pagamento criptografado PCI-DSS Nível 1, sem fidelidade e com garantia integral de reembolso em 7 dias (CDC Art. 49).
+                <span className="inline-icon-label">
+                  <LockIcon size={14} />{' '}
+                  <span>
+                    <strong>Checkout Seguro via Stripe:</strong> Pagamento criptografado PCI-DSS Nível 1, sem fidelidade e com garantia integral de reembolso em 7 dias (CDC Art. 49).
+                  </span>
                 </span>
                 {import.meta.env.DEV && (
                   <button
@@ -823,7 +846,7 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                 onRequireAuth();
               }}
             >
-              🚀 Criar Conta Gratuita para Começar
+              Criar Conta Gratuita para Começar <ArrowRightIcon size={15} />
             </button>
           ) : (
             selectedPlan !== 'Starter' &&
@@ -834,7 +857,7 @@ export const ChangePlanModal: FC<ChangePlanModalProps> = ({
                 onClick={handleProceedToStripe}
                 disabled={loading}
               >
-                💳 Prosseguir para Pagamento Seguro via Stripe ({selectedPlan})
+                <CreditCardIcon size={15} /> Prosseguir para Pagamento Seguro via Stripe ({selectedPlan})
               </button>
             )
           )}

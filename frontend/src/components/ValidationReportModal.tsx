@@ -2,6 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import type { FC } from 'react';
 import type { PlanTier, ValidationIssueDto, ValidationReportDto } from '../types';
 import { IssueSeverityLabels, PlanTierLabels } from '../types';
+import {
+  CheckCircleIcon,
+  CheckIcon,
+  CopyIcon,
+  DownloadIcon,
+  FileTextIcon,
+} from './Icons';
 
 interface ValidationReportModalProps {
   report: ValidationReportDto | null;
@@ -802,9 +809,11 @@ export const ValidationReportModal: FC<ValidationReportModalProps> = ({
             <div className="empty-issues">
               {report.issues.length === 0 ? (
                 <div className="success-banner">
-                  <span className="banner-icon">✅</span>
+                  <span className="banner-icon">
+                    <CheckCircleIcon size={24} />
+                  </span>
                   <div>
-                    <h4>Arquivo 100% em Conformidade!</h4>
+                    <h4>Arquivo em Conformidade</h4>
                     <p>Nenhuma inconsistência ou erro de formato foi detectado no arquivo.</p>
                   </div>
                 </div>
@@ -850,7 +859,11 @@ export const ValidationReportModal: FC<ValidationReportModalProps> = ({
                         >
                           <code className="issue-code">{issue.issueCode}</code>
                           <span className="copy-indicator">
-                            {copiedText === issue.issueCode ? '✓ Copiado' : '📋'}
+                            {copiedText === issue.issueCode ? (
+                              <><CheckIcon size={12} /> Copiado</>
+                            ) : (
+                              <CopyIcon size={13} />
+                            )}
                           </span>
                         </button>
                       </td>
@@ -865,7 +878,7 @@ export const ValidationReportModal: FC<ValidationReportModalProps> = ({
                           >
                             <code className="raw-val-badge">{issue.rawValue}</code>
                             {copiedText === issue.rawValue && (
-                              <span className="copy-indicator-inline">✓</span>
+                              <span className="copy-indicator-inline"><CheckIcon size={12} /></span>
                             )}
                           </button>
                         ) : (
@@ -916,7 +929,11 @@ export const ValidationReportModal: FC<ValidationReportModalProps> = ({
             onClick={handleCopySummary}
             title="Copiar resumo formatado do laudo para colar em chamados, Slack, Teams ou e-mail"
           >
-            {copiedSummary ? '✓ Resumo Copiado!' : '📋 Copiar Resumo Técnico'}
+            {copiedSummary ? (
+              <><CheckIcon size={14} /> Resumo Copiado</>
+            ) : (
+              <><CopyIcon size={14} /> Copiar Resumo Técnico</>
+            )}
           </button>
           <button
             type="button"
@@ -924,7 +941,7 @@ export const ValidationReportModal: FC<ValidationReportModalProps> = ({
             onClick={handleExportPdf}
             title="Gerar Laudo Técnico Executivo timbrado para impressão ou salvar em PDF"
           >
-            📄 Exportar Laudo em PDF
+            <FileTextIcon size={14} /> Exportar Laudo em PDF
           </button>
           {filteredIssues.length > 0 && (
             <button
@@ -933,7 +950,7 @@ export const ValidationReportModal: FC<ValidationReportModalProps> = ({
               onClick={handleExportCsv}
               title="Baixar lista filtrada de inconsistências em formato CSV"
             >
-              📥 Exportar CSV ({filteredIssues.length})
+              <DownloadIcon size={14} /> Exportar CSV ({filteredIssues.length})
             </button>
           )}
           <button type="button" className="btn btn-primary" onClick={onClose}>

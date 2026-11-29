@@ -2,6 +2,15 @@ import { useEffect, useState } from 'react';
 import type { FC, FormEvent } from 'react';
 import type { AuthResponseDto, WorkspaceDto } from '../types';
 import { createCustomerFeedback } from '../services/api';
+import {
+  AlertTriangleIcon,
+  BriefcaseIcon,
+  CheckCircleIcon,
+  FileSpreadsheetIcon,
+  InfoIcon,
+  SendIcon,
+  WrenchIcon,
+} from './Icons';
 
 interface FeedbackModalProps {
   isOpen: boolean;
@@ -146,7 +155,7 @@ export const FeedbackModal: FC<FeedbackModalProps> = ({
       <div className="modal-card feedback-modal-card">
         <div className="modal-header">
           <div>
-            <h3>💬 Canal de Suporte, Atendimento Comercial & Feedback</h3>
+            <h3>Canal de Suporte, Atendimento Comercial e Feedback</h3>
             <span className="modal-subtitle-inline">
               Suporte técnico sobre cargas e assinaturas, dúvidas comerciais, solicitações LGPD e sugestões
             </span>
@@ -158,7 +167,9 @@ export const FeedbackModal: FC<FeedbackModalProps> = ({
 
         {submitted ? (
           <div className="modal-body feedback-success-body">
-            <div className="feedback-success-icon">✅</div>
+            <div className="feedback-success-icon">
+              <CheckCircleIcon size={28} />
+            </div>
             <h4>Solicitação registrada com sucesso!</h4>
             <p>
               Recebemos sua mensagem em nossa central de atendimento. Caso tenha informado seu e-mail para retorno, nossa equipe responderá em até 1 dia útil.
@@ -182,35 +193,35 @@ export const FeedbackModal: FC<FeedbackModalProps> = ({
                     className={`feedback-chip ${category === 'support' ? 'active' : ''}`}
                     onClick={() => setCategory('support')}
                   >
-                    🛠️ Suporte Técnico / Assinatura
+                    <WrenchIcon size={14} /> Suporte Técnico / Assinatura
                   </button>
                   <button
                     type="button"
                     className={`feedback-chip ${category === 'commercial' ? 'active' : ''}`}
                     onClick={() => setCategory('commercial')}
                   >
-                    💼 Dúvida Comercial / LGPD
+                    <BriefcaseIcon size={14} /> Dúvida Comercial / LGPD
                   </button>
                   <button
                     type="button"
                     className={`feedback-chip ${category === 'new-erp' ? 'active' : ''}`}
                     onClick={() => setCategory('new-erp')}
                   >
-                    🎯 Solicitar Layout / ERP
+                    <FileSpreadsheetIcon size={14} /> Solicitar Layout / ERP
                   </button>
                   <button
                     type="button"
                     className={`feedback-chip ${category === 'improvement' ? 'active' : ''}`}
                     onClick={() => setCategory('improvement')}
                   >
-                    💡 Sugestão de Melhoria
+                    <InfoIcon size={14} /> Sugestão de Melhoria
                   </button>
                   <button
                     type="button"
                     className={`feedback-chip ${category === 'bug' ? 'active' : ''}`}
                     onClick={() => setCategory('bug')}
                   >
-                    ⚠️ Reportar Problema
+                    <AlertTriangleIcon size={14} /> Reportar Problema
                   </button>
                 </div>
               </div>
@@ -230,11 +241,11 @@ export const FeedbackModal: FC<FeedbackModalProps> = ({
                     </button>
                   ))}
                   <span className="rating-desc">
-                    {rating === 5 && 'Excelente 🚀'}
-                    {rating === 4 && 'Muito boa 👍'}
-                    {rating === 3 && 'Razoável, precisa de ajustes ⚖️'}
-                    {rating === 2 && 'Com atritos / difícil ⚠️'}
-                    {rating === 1 && 'Ruim / insatisfeito 🛑'}
+                    {rating === 5 && 'Excelente'}
+                    {rating === 4 && 'Muito boa'}
+                    {rating === 3 && 'Regular — precisa de ajustes'}
+                    {rating === 2 && 'Com atritos'}
+                    {rating === 1 && 'Insatisfatória'}
                   </span>
                 </div>
               </div>
@@ -288,7 +299,7 @@ export const FeedbackModal: FC<FeedbackModalProps> = ({
                 Cancelar
               </button>
               <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                {isSubmitting ? 'Enviando...' : '📨 Registrar Solicitação'}
+                {isSubmitting ? 'Enviando...' : <><SendIcon size={14} /> Registrar Solicitação</>}
               </button>
             </div>
           </form>

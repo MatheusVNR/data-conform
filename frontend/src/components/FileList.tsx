@@ -2,6 +2,18 @@ import { useEffect, useState } from 'react';
 import type { FC } from 'react';
 import type { ErpPresetConfig, ImportFileDto } from '../types';
 import { FileStatusLabels, getErpPreset } from '../types';
+import {
+  AlertTriangleIcon,
+  BarChartIcon,
+  CheckIcon,
+  ClipboardListIcon,
+  FileTextIcon,
+  PlayIcon,
+  RefreshIcon,
+  SlidersIcon,
+  TrashIcon,
+  XIcon,
+} from './Icons';
 
 interface FileListProps {
   files: ImportFileDto[];
@@ -132,10 +144,12 @@ export const FileList: FC<FileListProps> = ({
   if (files.length === 0) {
     return (
       <div className="empty-state">
-        <div className="empty-icon">📋</div>
+        <div className="empty-icon">
+          <ClipboardListIcon size={24} />
+        </div>
         <p>Nenhum arquivo anexado a este projeto até o momento.</p>
         <span className="empty-state-hint">
-          Utilize a área de upload acima ou baixe o modelo oficial de {erpPreset.systemName} para testar a validação.
+          Utilize a área de upload acima ou baixe o modelo de referência de {erpPreset.systemName} para testar a validação.
         </span>
       </div>
     );
@@ -170,7 +184,7 @@ export const FileList: FC<FileListProps> = ({
                 <tr key={file.id}>
                   <td>
                     <div className="file-name-cell">
-                      <span className="file-icon">📄</span>
+                      <span className="file-icon"><FileTextIcon size={15} /></span>
                       <strong title={file.originalFileName}>{file.originalFileName}</strong>
                     </div>
                   </td>
@@ -206,7 +220,7 @@ export const FileList: FC<FileListProps> = ({
                           className="btn btn-secondary btn-xs"
                           onClick={() => onViewReport(file.id)}
                         >
-                          📊 Ver Laudo
+                          <BarChartIcon size={13} /> Ver Laudo
                         </button>
                       )}
 
@@ -220,7 +234,7 @@ export const FileList: FC<FileListProps> = ({
                           }}
                           disabled={isValidatingThis || deletingId === file.id}
                         >
-                          {isValidatingThis ? 'Validando...' : '⚡ Validar Agora'}
+                          {isValidatingThis ? 'Validando...' : <><PlayIcon size={12} /> Validar Agora</>}
                         </button>
                       )}
 
@@ -234,7 +248,13 @@ export const FileList: FC<FileListProps> = ({
                         }}
                         disabled={isValidatingThis || deletingId === file.id}
                       >
-                        {isValidatingThis ? 'Validando...' : isDone ? '↻ Revalidar' : '⚙ Colunas'}
+                        {isValidatingThis ? (
+                          'Validando...'
+                        ) : isDone ? (
+                          <><RefreshIcon size={12} /> Revalidar</>
+                        ) : (
+                          <><SlidersIcon size={12} /> Colunas</>
+                        )}
                       </button>
 
                       {onDeleteFile && (
@@ -245,7 +265,7 @@ export const FileList: FC<FileListProps> = ({
                           disabled={isValidatingThis || deletingId === file.id}
                           onClick={() => setFileToDelete(file)}
                         >
-                          ✕ Excluir
+                          <XIcon size={12} /> Excluir
                         </button>
                       )}
                     </div>
@@ -310,7 +330,9 @@ export const FileList: FC<FileListProps> = ({
           <div className="modal-card modal-delete-confirm-card">
             <div className="modal-header">
               <div className="modal-delete-title-row">
-                <span className="modal-delete-icon">🗑️</span>
+                <span className="modal-delete-icon">
+                  <TrashIcon size={18} />
+                </span>
                 <div>
                   <h3>Excluir Arquivo do Projeto</h3>
                   <span className="modal-subtitle-inline">Esta ação é irreversível</span>
@@ -358,8 +380,11 @@ export const FileList: FC<FileListProps> = ({
                 )}
               </div>
 
-              <div className="delete-warning-note">
-                ⚠️ O arquivo físico armazenado e todos os relatórios de inconsistências vinculados serão removidos permanentemente. A exclusão será registrada na trilha de auditoria corporativa.
+              <div className="delete-warning-note inline-icon-label">
+                <AlertTriangleIcon size={15} />
+                <span>
+                  O arquivo físico armazenado e todos os relatórios de inconsistências vinculados serão removidos permanentemente. A exclusão será registrada na trilha de auditoria corporativa.
+                </span>
               </div>
             </div>
 
@@ -418,7 +443,9 @@ export const FileList: FC<FileListProps> = ({
             </div>
             <div className="modal-body">
               <div className="validation-active-rules-summary">
-                <strong>✓ Verificações Automáticas Ativas para {erpPreset.systemName}:</strong>
+                <strong className="inline-icon-label">
+                  <CheckIcon size={14} /> Verificações Automáticas Ativas para {erpPreset.systemName}:
+                </strong>
                 <ul>
                   <li>Consistência estrutural do lote, delimitadores RFC 4180 e codificação UTF-8</li>
                   <li>Prevenção de duplicatas de registros e colunas conflitantes</li>
@@ -465,7 +492,7 @@ export const FileList: FC<FileListProps> = ({
                         className={`column-chip ${isSelectedChip ? 'column-chip-active' : ''}`}
                         onClick={() => handleToggleColumnChip(chip)}
                       >
-                        {isSelectedChip ? '✓ ' : '+ '}
+                        {isSelectedChip ? <CheckIcon size={12} /> : '+ '}
                         {chip}
                       </button>
                     );
