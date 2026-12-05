@@ -1029,6 +1029,9 @@ export const App: FC = () => {
             <a href="/layouts-de-importacao-erp/" className="footer-link-btn">
               Layouts por ERP
             </a>
+            <a href="/templates-csv-erp/" className="footer-link-btn">
+              Templates CSV Gratuitos
+            </a>
             <a href="/regras-de-validacao-csv/" className="footer-link-btn">
               Regras de Validação CSV
             </a>

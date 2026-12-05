@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Templates CSV Validados para Importação em ERPs (Protheus, SAP B1 e Omie) | DataConform</title>
+    <meta name="description" content="Baixe gratuitamente 4 templates CSV validados em UTF-8 (Módulo 11 e zeros à esquerda preservados) para carga no TOTVS Protheus (SA1/SB1), SAP Business One (OCRD DTW) e Omie/ContaAzul." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://dataconform.com.br/templates-csv-erp/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="DataConform" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Templates CSV Validados para Importação em ERPs (Protheus, SAP B1 e Omie) | DataConform" />
+    <meta property="og:description" content="Baixe gratuitamente 4 templates CSV validados em UTF-8 (Módulo 11 e zeros à esquerda preservados) para carga no TOTVS Protheus (SA1/SB1), SAP Business One (OCRD DTW) e Omie/ContaAzul." />
+    <meta property="og:url" content="https://dataconform.com.br/templates-csv-erp/" />
+    <meta property="og:image" content="https://dataconform.com.br/og/dataconform-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DataConform — Pré-validação de planilhas CSV para ERPs" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Templates CSV Validados para Importação em ERPs (Protheus, SAP B1 e Omie) | DataConform" />
+    <meta name="twitter:description" content="Baixe gratuitamente 4 templates CSV validados em UTF-8 (Módulo 11 e zeros à esquerda preservados) para carga no TOTVS Protheus (SA1/SB1), SAP Business One (OCRD DTW) e Omie/ContaAzul." />
+    <meta name="twitter:image" content="https://dataconform.com.br/og/dataconform-og.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dataconform.com.br/"},{"@type":"ListItem","position":2,"name":"Templates CSV para ERPs","item":"https://dataconform.com.br/templates-csv-erp/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Os arquivos-modelo contêm dados reais de empresas ou pessoas?","acceptedAnswer":{"@type":"Answer","text":"Não. Todos os registros são 100% fictícios, elaborados com CPFs e CNPJs matematicamente válidos pelo algoritmo Módulo 11 apenas para fins de estruturação e testes técnicos em ambiente de homologação."}},{"@type":"Question","name":"Posso usar esses templates direto em produção sem ajustar o dicionário do meu ERP?","acceptedAnswer":{"@type":"Answer","text":"Não é recomendado. Cada instalação pode possuir campos customizados (como X3_OBRIGAT no Protheus ou GroupCode e Condições de Pagamento no SAP Business One). Valide sempre a planilha completa no simulador e teste antes em base de homologação."}},{"@type":"Question","name":"Por que o Excel às vezes remove o zero à esquerda ao abrir o CSV baixado?","acceptedAnswer":{"@type":"Answer","text":"Ao dar duplo clique no arquivo CSV, o Excel converte colunas numéricas automaticamente e apaga zeros iniciais de CNPJs e CEPs. Importe via Dados > De Texto/CSV em UTF-8 ou formate a coluna como Texto / máscara 00000000000000 antes de salvar."}}]}</script>
+    <script>
+      (function() {
+        try {
+          var p = new URLSearchParams(window.location.search);
+          var s = p.get('utm_source');
+          var m = p.get('utm_medium');
+          var c = p.get('utm_campaign');
+          var ct = p.get('utm_content');
+          var e = p.get('erp');
+          var r = document.referrer || '';
+          var item = {
+            path: window.location.pathname,
+            referrer: r,
+            utmSource: s || undefined,
+            utmMedium: m || undefined,
+            utmCampaign: c || undefined,
+            utmContent: ct || undefined,
+            erp: e || undefined,
+            timestamp: new Date().toISOString()
+          };
+          if (!localStorage.getItem('dc_first_touch')) {
+            localStorage.setItem('dc_first_touch', JSON.stringify(item));
+          }
+          sessionStorage.setItem('dc_last_touch', JSON.stringify(item));
+        } catch (err) {}
+      })();
+    </script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dataconform_analytics"}'></script>
+  </head>
+  <body>
+  <header class="seo-navbar">
+    <div class="seo-container seo-navbar-inner">
+      <a href="/" class="seo-brand" aria-label="DataConform - Página Inicial">
+        <img src="/favicon.svg" alt="Logo DataConform" width="32" height="32" />
+        <span class="seo-brand-title">DataConform</span>
+        <span class="seo-brand-badge">Validador CSV ERP</span>
+      </a>
+      <nav class="seo-nav-links" aria-label="Navegação Principal">
+        <a href="/layouts-de-importacao-erp/">Layouts de ERP</a>
+        <a href="/templates-csv-erp/">Templates CSV</a>
+        <a href="/regras-de-validacao-csv/">Regras de Validação</a>
+        <a href="/precos/">Preços</a>
+        <a href="/#sandbox" class="seo-btn seo-btn-primary seo-btn-sm">Validar meu arquivo grátis</a>
+      </nav>
+    </div>
+  </header>
+    <main class="seo-main">
+      <div class="seo-container">
+      <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Início</a></li>
+          <li aria-current="page">Templates CSV para ERPs</li>
+        </ol>
+      </nav>
+        <article class="seo-article">
+          <header class="seo-hero">
+            <div class="seo-badge-row">
+              <span class="seo-pill-primary">Download Gratuito sem Cadastro</span>
+              <span class="seo-pill-outline">UTF-8 • Módulo 11 • RFC 4180</span>
+            </div>
+            <h1>Templates CSV Validados para Importação em ERPs no Brasil</h1>
+            <p class="seo-lead">Baixe arquivos-modelo limpos para acelerar migrações e onboardings no TOTVS Protheus (SA1 e SB1), SAP Business One (OCRD via DTW) e Omie / Conta Azul — já conferidos pelo motor determinístico do DataConform com zero erros estruturais.</p>
+            <div class="seo-cta-row">
+              <a href="/#sandbox" class="seo-btn seo-btn-primary">Validar minha planilha grátis</a>
+              <a href="/layouts-de-importacao-erp/" class="seo-btn seo-btn-secondary">Ver todos os 10 layouts de ERP</a>
+            </div>
+          </header>
+
+          <section class="seo-section">
+            <h2>Escolha e Baixe o Template CSV de Referência</h2>
+            <p>Todos os modelos abaixo utilizam delimitador ponto-e-vírgula (<code>;</code>), codificação UTF-8 e documentos fiscais fictícios aprovados no dígito verificador Módulo 11:</p>
+            <div class="seo-cards-grid">
+          <div class="seo-card">
+            <div class="seo-card-header">
+              <span class="seo-code-pill">TOTVS Protheus</span>
+              <span class="seo-field-tag">SA1 — Clientes (CRMA980 / MILE)</span>
+            </div>
+            <h3>TOTVS Protheus — SA1 — Clientes (CRMA980 / MILE)</h3>
+            <p>Estrutura padrão da tabela SA1 com CNPJ/CPF fictícios válidos no Módulo 11, cliente do exterior (A1_EST=EX), CEP de 8 dígitos e codificação UTF-8 pronta para ExecAuto ou MILE.</p>
+            <p><strong>Colunas:</strong> <code>A1_COD, A1_LOJA, A1_NOME, A1_NREDUZ, A1_END, A1_TIPO, A1_EST, A1_MUN, A1_CEP, A1_CGC</code></p>
+            <div class="seo-card-actions">
+              <a href="/templates/protheus-sa1-clientes-modelo.csv" download="protheus-sa1-clientes-modelo.csv" class="seo-btn seo-btn-primary seo-btn-sm">Baixar CSV modelo</a>
+              <a href="/?erp=protheus-sa1#sandbox" class="seo-btn seo-btn-secondary seo-btn-sm">Validar no simulador</a>
+              <a href="/layout-importacao-protheus-sa1-clientes/" class="seo-btn seo-btn-secondary seo-btn-sm">Ver guia técnico</a>
+            </div>
+          </div>
+          <div class="seo-card">
+            <div class="seo-card-header">
+              <span class="seo-code-pill">TOTVS Protheus</span>
+              <span class="seo-field-tag">SB1 — Produtos (MATA010)</span>
+            </div>
+            <h3>TOTVS Protheus — SB1 — Produtos (MATA010)</h3>
+            <p>Modelo limpo para carga de catálogo de produtos na tabela SB1 com NCM (B1_POSIPI) de 8 dígitos numéricos, tipos padronizados (PA/ME/MP), unidade de medida e conta contábil.</p>
+            <p><strong>Colunas:</strong> <code>B1_COD, B1_DESC, B1_TIPO, B1_UM, B1_LOCPAD, B1_POSIPI, B1_CONTA</code></p>
+            <div class="seo-card-actions">
+              <a href="/templates/protheus-sb1-produtos-modelo.csv" download="protheus-sb1-produtos-modelo.csv" class="seo-btn seo-btn-primary seo-btn-sm">Baixar CSV modelo</a>
+              <a href="/?erp=protheus-sb1#sandbox" class="seo-btn seo-btn-secondary seo-btn-sm">Validar no simulador</a>
+              <a href="/layout-importacao-protheus-sb1-produtos/" class="seo-btn seo-btn-secondary seo-btn-sm">Ver guia técnico</a>
+            </div>
+          </div>
+          <div class="seo-card">
+            <div class="seo-card-header">
+              <span class="seo-code-pill">SAP Business One</span>
+              <span class="seo-field-tag">OCRD — Parceiros (DTW / DI API)</span>
+            </div>
+            <h3>SAP Business One — OCRD — Parceiros (DTW / DI API)</h3>
+            <p>Template no formato exigido pelo Data Transfer Workbench (DTW) com cabeçalho duplo (linha 1 técnica e linha 2 descritiva), CardType (C/S/L), LicTradNum válido e sem linhas fantasma.</p>
+            <p><strong>Colunas:</strong> <code>CardCode, CardName, CardType, GroupCode, LicTradNum, Currency, Phone1, Email</code></p>
+            <div class="seo-card-actions">
+              <a href="/templates/sap-b1-ocrd-parceiros-modelo.csv" download="sap-b1-ocrd-parceiros-modelo.csv" class="seo-btn seo-btn-primary seo-btn-sm">Baixar CSV modelo</a>
+              <a href="/?erp=sap-b1-ocrd#sandbox" class="seo-btn seo-btn-secondary seo-btn-sm">Validar no simulador</a>
+              <a href="/layout-importacao-sap-business-one-ocrd-parceiros/" class="seo-btn seo-btn-secondary seo-btn-sm">Ver guia técnico</a>
+            </div>
+          </div>
+          <div class="seo-card">
+            <div class="seo-card-header">
+              <span class="seo-code-pill">Omie &amp; Conta Azul</span>
+              <span class="seo-field-tag">Clientes e Fornecedores (BPO Financeiro)</span>
+            </div>
+            <h3>Omie &amp; Conta Azul — Clientes e Fornecedores (BPO Financeiro)</h3>
+            <p>Planilha de referência para onboarding em BPO Financeiro com zeros à esquerda preservados em CNPJ e CEP, e-mails higienizados sem espaços invisíveis e UFs oficiais.</p>
+            <p><strong>Colunas:</strong> <code>Codigo_Integracao, Razao_Social, Nome_Fantasia, CNPJ_CPF, Email, Telefone, CEP, Estado, Cidade</code></p>
+            <div class="seo-card-actions">
+              <a href="/templates/omie-clientes-fornecedores-modelo.csv" download="omie-clientes-fornecedores-modelo.csv" class="seo-btn seo-btn-primary seo-btn-sm">Baixar CSV modelo</a>
+              <a href="/?erp=omie-clientes#sandbox" class="seo-btn seo-btn-secondary seo-btn-sm">Validar no simulador</a>
+              <a href="/layout-importacao-omie-clientes/" class="seo-btn seo-btn-secondary seo-btn-sm">Ver guia técnico</a>
+            </div>
+          </div>
+            </div>
+          </section>
+
+          <section class="seo-section">
+            <h2>Checklist Rápido Antes de Subir sua Planilha no ERP</h2>
+            <div class="seo-table-wrap">
+              <table class="seo-table">
+                <thead>
+                  <tr>
+                    <th>Ponto Crítico</th>
+                    <th>ERPs Mais Afetados</th>
+                    <th>Cuidado Prático Antes da Carga</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Zeros à esquerda (CNPJ / CEP)</strong></td>
+                    <td>Protheus, SAP B1, Omie, Conta Azul</td>
+                    <td>Nunca reabra o CSV com duplo clique no Excel sem formatar a coluna como Texto ou máscara <code>00000000000000</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Dígito verificador Módulo 11</strong></td>
+                    <td>Protheus (<code>A1_CGC</code>), SAP B1 (<code>LicTradNum</code>)</td>
+                    <td>Um único dígito inválido aborta o registro no ExecAuto/DTW. Para clientes do exterior no Protheus, utilize <code>A1_EST=EX</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cabeçalho duplo e linhas vazias</strong></td>
+                    <td>SAP Business One (DTW)</td>
+                    <td>Preserve a linha 1 técnica e a linha 2 descritiva, e elimine linhas vazias no fim da planilha para evitar <code>Argument 'Array' is Nothing</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Encoding UTF-8 e NCM 8 dígitos</strong></td>
+                    <td>Protheus (<code>SB1</code>), SAP B1 (<code>OITM</code>)</td>
+                    <td>Salve sempre como CSV UTF-8 para não corromper acentos e remova pontos ou traços do NCM (<code>B1_POSIPI</code> / <code>NcmCode</code>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="seo-section">
+            <h2>Ressalvas Técnicas e Independência de Marcas</h2>
+            <p>Estes arquivos-modelo são mantidos de forma independente pela equipe DataConform como referência comunitária e <strong>não representam endosso ou homologação oficial</strong> de TOTVS®, SAP®, Omie® ou ContaAzul®. Em ambientes TOTVS Protheus 12 (MVC), a rotina recomendada para clientes é <code>CRMA980</code> (substituindo o legado <code>MATA030</code>); em ambientes SAP Business One, confirme que cadastros dependentes como <code>GroupCode</code> já existam antes da importação. Execute sempre a primeira carga em base de homologação.</p>
+          </section>
+
+          <section class="seo-section">
+            <h2>Perguntas Frequentes sobre os Templates CSV</h2>
+            <div class="seo-faq-list">
+          <div class="seo-faq-item">
+            <h3>Os arquivos-modelo contêm dados reais de empresas ou pessoas?</h3>
+            <p>Não. Todos os registros são 100% fictícios, elaborados com CPFs e CNPJs matematicamente válidos pelo algoritmo Módulo 11 apenas para fins de estruturação e testes técnicos em ambiente de homologação.</p>
+          </div>
+          <div class="seo-faq-item">
+            <h3>Posso usar esses templates direto em produção sem ajustar o dicionário do meu ERP?</h3>
+            <p>Não é recomendado. Cada instalação pode possuir campos customizados (como X3_OBRIGAT no Protheus ou GroupCode e Condições de Pagamento no SAP Business One). Valide sempre a planilha completa no simulador e teste antes em base de homologação.</p>
+          </div>
+          <div class="seo-faq-item">
+            <h3>Por que o Excel às vezes remove o zero à esquerda ao abrir o CSV baixado?</h3>
+            <p>Ao dar duplo clique no arquivo CSV, o Excel converte colunas numéricas automaticamente e apaga zeros iniciais de CNPJs e CEPs. Importe via Dados &gt; De Texto/CSV em UTF-8 ou formate a coluna como Texto / máscara 00000000000000 antes de salvar.</p>
+          </div>
+            </div>
+          </section>
+
+          <section class="seo-cta-banner">
+            <div>
+              <h2>Já preencheu sua planilha com dados reais? Audite antes de subir</h2>
+              <p>Teste gratuitamente no simulador do navegador (sem login e sem envio ao servidor) ou crie uma conta Starter gratuita com laudo executivo em PDF por linha e coluna.</p>
+            </div>
+            <div class="seo-cta-row">
+              <a href="/#sandbox" class="seo-btn seo-btn-primary">Validar meu arquivo grátis</a>
+              <a href="/precos/" class="seo-btn seo-btn-secondary">Conhecer planos e limites</a>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+  <footer class="seo-footer">
+    <div class="seo-container">
+      <div class="seo-footer-grid">
+        <div class="seo-footer-col">
+          <strong>DataConform</strong>
+          <p>Plataforma SaaS de pré-validação e homologação de arquivos CSV antes da importação em sistemas ERP. Diagnóstico linha a linha com exportação CSV e laudo em PDF.</p>
+          <p class="seo-footer-links-inline">
+            <a href="/">Início &amp; Simulador</a> •
+            <a href="/layouts-de-importacao-erp/">Layouts ERP</a> •
+            <a href="/templates-csv-erp/">Templates CSV</a> •
+            <a href="/regras-de-validacao-csv/">Regras CSV</a> •
+            <a href="/precos/">Preços</a> •
+            <a href="/termos/">Termos de Uso</a> •
+            <a href="/privacidade/">Privacidade (LGPD)</a>
+          </p>
+        </div>
+        <div class="seo-footer-col">
+          <strong>Layouts por ERP (Parte 1)</strong>
+          <ul>
+            <li><a href="/layout-importacao-protheus-sa1-clientes/">TOTVS Protheus (SA1 (Clientes))</a></li>
+            <li><a href="/layout-importacao-protheus-sa2-fornecedores/">TOTVS Protheus - Fornecedores (SA2 (Fornecedores))</a></li>
+            <li><a href="/layout-importacao-protheus-sb1-produtos/">TOTVS Protheus - Produtos (SB1 (Produtos))</a></li>
+            <li><a href="/layout-importacao-sap-business-one-ocrd-parceiros/">SAP Business One (OCRD (Business Partners))</a></li>
+            <li><a href="/layout-importacao-sap-business-one-oitm-itens/">SAP Business One - Itens (OITM (Item Master Data))</a></li>
+          </ul>
+        </div>
+        <div class="seo-footer-col">
+          <strong>Layouts por ERP (Parte 2)</strong>
+          <ul>
+            <li><a href="/layout-importacao-sap-s4hana-business-partner/">SAP S/4HANA (Business Partner (BP))</a></li>
+            <li><a href="/layout-importacao-senior-erp-e085cli-clientes/">Senior ERP (E085CLI (Clientes Sapiens))</a></li>
+            <li><a href="/layout-importacao-sankhya-tgfpar-parceiros/">Sankhya (TGFPAR (Parceiros))</a></li>
+            <li><a href="/layout-importacao-omie-clientes/">Omie (Modelo de Clientes e Fornecedores)</a></li>
+            <li><a href="/layout-importacao-contaazul-clientes/">ContaAzul (Importação Cadastral e Financeira)</a></li>
+          </ul>
+        </div>
+        <div class="seo-footer-col">
+          <strong>Regras de Validação CSV</strong>
+          <ul>
+            <li><a href="/validar-cpf-cnpj-em-massa-csv/">Validar CPF e CNPJ em Massa no CSV</a></li>
+            <li><a href="/validar-ncm-planilha-csv/">Validar NCM em Planilha CSV</a></li>
+            <li><a href="/validar-cep-em-lote-csv/">Validar CEP em Lote na Planilha CSV</a></li>
+            <li><a href="/erro-encoding-utf8-caracteres-estranhos-csv/">Corrigir Erro de Encoding UTF-8 no CSV</a></li>
+            <li><a href="/erro-colunas-delimitador-quebrado-csv/">Erro de Colunas e Delimitador Quebrado no CSV</a></li>
+            <li><a href="/remover-identificar-linhas-duplicadas-csv/">Identificar Linhas Duplicadas no CSV</a></li>
+            <li><a href="/validar-email-em-lote-planilha-csv/">Validar E-mails em Lote no CSV</a></li>
+            <li><a href="/validar-uf-estado-planilha-csv/">Validar Sigla de UF e Estado no CSV</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="seo-footer-bottom">
+        <span>© 2026 DataConform. Software independente sem vínculo ou endosso oficial de TOTVS®, SAP®, Senior®, Sankhya®, Omie® ou ContaAzul®.</span>
+        <span>Conformidade RFC 4180 • Validação Fiscal e Cadastral para ERPs</span>
+      </div>
+    </div>
+  </footer>
+  </body>
+</html>

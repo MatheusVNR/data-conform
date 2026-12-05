@@ -12,7 +12,7 @@ const publicDir = path.join(frontendRoot, 'public');
 
 const SITE_ORIGIN = 'https://dataconform.com.br';
 const OG_IMAGE_URL = `${SITE_ORIGIN}/og/dataconform-og.png`;
-const TODAY_ISO = '2026-11-02';
+const TODAY_ISO = '2026-12-04';
 const SUPPORT_EMAIL = (process.env.VITE_SUPPORT_EMAIL || '').trim();
 
 function escapeHtml(raw) {
@@ -125,6 +125,7 @@ function renderTopHeader(ctaHref) {
       </a>
       <nav class="seo-nav-links" aria-label="Navegação Principal">
         <a href="/layouts-de-importacao-erp/">Layouts de ERP</a>
+        <a href="/templates-csv-erp/">Templates CSV</a>
         <a href="/regras-de-validacao-csv/">Regras de Validação</a>
         <a href="/precos/">Preços</a>
         <a href="${escapeHtml(ctaHref)}" class="seo-btn seo-btn-primary seo-btn-sm">Validar meu arquivo grátis</a>
@@ -171,6 +172,7 @@ function renderFooter() {
           <p class="seo-footer-links-inline">
             <a href="/">Início &amp; Simulador</a> •
             <a href="/layouts-de-importacao-erp/">Layouts ERP</a> •
+            <a href="/templates-csv-erp/">Templates CSV</a> •
             <a href="/regras-de-validacao-csv/">Regras CSV</a> •
             <a href="/precos/">Preços</a> •
             <a href="/termos/">Termos de Uso</a> •
@@ -1248,6 +1250,212 @@ ${renderFooter()}
 </html>`;
 }
 
+function buildTemplatesPageHtml() {
+  const slug = 'templates-csv-erp';
+  const canonicalUrl = `${SITE_ORIGIN}/${slug}/`;
+  const ctaHref = '/#sandbox';
+  const title = 'Templates CSV Validados para Importação em ERPs (Protheus, SAP B1 e Omie) | DataConform';
+  const metaDescription =
+    'Baixe gratuitamente 4 templates CSV validados em UTF-8 (Módulo 11 e zeros à esquerda preservados) para carga no TOTVS Protheus (SA1/SB1), SAP Business One (OCRD DTW) e Omie/ContaAzul.';
+
+  const breadcrumbItems = [
+    { name: 'Início', path: '/', url: `${SITE_ORIGIN}/` },
+    { name: 'Templates CSV para ERPs', path: `/${slug}/`, url: canonicalUrl },
+  ];
+
+  const templates = [
+    {
+      erp: 'TOTVS Protheus',
+      badge: 'SA1 — Clientes (CRMA980 / MILE)',
+      fileName: 'protheus-sa1-clientes-modelo.csv',
+      href: '/templates/protheus-sa1-clientes-modelo.csv',
+      layoutHref: '/layout-importacao-protheus-sa1-clientes/',
+      sandboxHref: '/?erp=protheus-sa1#sandbox',
+      summary:
+        'Estrutura padrão da tabela SA1 com CNPJ/CPF fictícios válidos no Módulo 11, cliente do exterior (A1_EST=EX), CEP de 8 dígitos e codificação UTF-8 pronta para ExecAuto ou MILE.',
+      columns: 'A1_COD, A1_LOJA, A1_NOME, A1_NREDUZ, A1_END, A1_TIPO, A1_EST, A1_MUN, A1_CEP, A1_CGC',
+    },
+    {
+      erp: 'TOTVS Protheus',
+      badge: 'SB1 — Produtos (MATA010)',
+      fileName: 'protheus-sb1-produtos-modelo.csv',
+      href: '/templates/protheus-sb1-produtos-modelo.csv',
+      layoutHref: '/layout-importacao-protheus-sb1-produtos/',
+      sandboxHref: '/?erp=protheus-sb1#sandbox',
+      summary:
+        'Modelo limpo para carga de catálogo de produtos na tabela SB1 com NCM (B1_POSIPI) de 8 dígitos numéricos, tipos padronizados (PA/ME/MP), unidade de medida e conta contábil.',
+      columns: 'B1_COD, B1_DESC, B1_TIPO, B1_UM, B1_LOCPAD, B1_POSIPI, B1_CONTA',
+    },
+    {
+      erp: 'SAP Business One',
+      badge: 'OCRD — Parceiros (DTW / DI API)',
+      fileName: 'sap-b1-ocrd-parceiros-modelo.csv',
+      href: '/templates/sap-b1-ocrd-parceiros-modelo.csv',
+      layoutHref: '/layout-importacao-sap-business-one-ocrd-parceiros/',
+      sandboxHref: '/?erp=sap-b1-ocrd#sandbox',
+      summary:
+        'Template no formato exigido pelo Data Transfer Workbench (DTW) com cabeçalho duplo (linha 1 técnica e linha 2 descritiva), CardType (C/S/L), LicTradNum válido e sem linhas fantasma.',
+      columns: 'CardCode, CardName, CardType, GroupCode, LicTradNum, Currency, Phone1, Email',
+    },
+    {
+      erp: 'Omie & Conta Azul',
+      badge: 'Clientes e Fornecedores (BPO Financeiro)',
+      fileName: 'omie-clientes-fornecedores-modelo.csv',
+      href: '/templates/omie-clientes-fornecedores-modelo.csv',
+      layoutHref: '/layout-importacao-omie-clientes/',
+      sandboxHref: '/?erp=omie-clientes#sandbox',
+      summary:
+        'Planilha de referência para onboarding em BPO Financeiro com zeros à esquerda preservados em CNPJ e CEP, e-mails higienizados sem espaços invisíveis e UFs oficiais.',
+      columns: 'Codigo_Integracao, Razao_Social, Nome_Fantasia, CNPJ_CPF, Email, Telefone, CEP, Estado, Cidade',
+    },
+  ];
+
+  const faqs = [
+    {
+      question: 'Os arquivos-modelo contêm dados reais de empresas ou pessoas?',
+      answer:
+        'Não. Todos os registros são 100% fictícios, elaborados com CPFs e CNPJs matematicamente válidos pelo algoritmo Módulo 11 apenas para fins de estruturação e testes técnicos em ambiente de homologação.',
+    },
+    {
+      question: 'Posso usar esses templates direto em produção sem ajustar o dicionário do meu ERP?',
+      answer:
+        'Não é recomendado. Cada instalação pode possuir campos customizados (como X3_OBRIGAT no Protheus ou GroupCode e Condições de Pagamento no SAP Business One). Valide sempre a planilha completa no simulador e teste antes em base de homologação.',
+    },
+    {
+      question: 'Por que o Excel às vezes remove o zero à esquerda ao abrir o CSV baixado?',
+      answer:
+        'Ao dar duplo clique no arquivo CSV, o Excel converte colunas numéricas automaticamente e apaga zeros iniciais de CNPJs e CEPs. Importe via Dados > De Texto/CSV em UTF-8 ou formate a coluna como Texto / máscara 00000000000000 antes de salvar.',
+    },
+  ];
+
+  const jsonLdObjects = [
+    buildBreadcrumbJsonLd(breadcrumbItems),
+    buildFaqJsonLd(faqs),
+  ];
+
+  const cardsHtml = templates
+    .map(
+      (tpl) => `          <div class="seo-card">
+            <div class="seo-card-header">
+              <span class="seo-code-pill">${escapeHtml(tpl.erp)}</span>
+              <span class="seo-field-tag">${escapeHtml(tpl.badge)}</span>
+            </div>
+            <h3>${escapeHtml(tpl.erp)} — ${escapeHtml(tpl.badge)}</h3>
+            <p>${escapeHtml(tpl.summary)}</p>
+            <p><strong>Colunas:</strong> <code>${escapeHtml(tpl.columns)}</code></p>
+            <div class="seo-card-actions">
+              <a href="${escapeHtml(tpl.href)}" download="${escapeHtml(tpl.fileName)}" class="seo-btn seo-btn-primary seo-btn-sm">Baixar CSV modelo</a>
+              <a href="${escapeHtml(tpl.sandboxHref)}" class="seo-btn seo-btn-secondary seo-btn-sm">Validar no simulador</a>
+              <a href="${escapeHtml(tpl.layoutHref)}" class="seo-btn seo-btn-secondary seo-btn-sm">Ver guia técnico</a>
+            </div>
+          </div>`
+    )
+    .join('\n');
+
+  const faqsHtml = faqs
+    .map(
+      (faq) => `          <div class="seo-faq-item">
+            <h3>${escapeHtml(faq.question)}</h3>
+            <p>${escapeHtml(faq.answer)}</p>
+          </div>`
+    )
+    .join('\n');
+
+  return `${renderHead({ title, metaDescription, canonicalUrl, jsonLdObjects })}
+  <body>
+${renderTopHeader(ctaHref)}
+    <main class="seo-main">
+      <div class="seo-container">
+${renderBreadcrumbs(breadcrumbItems)}
+        <article class="seo-article">
+          <header class="seo-hero">
+            <div class="seo-badge-row">
+              <span class="seo-pill-primary">Download Gratuito sem Cadastro</span>
+              <span class="seo-pill-outline">UTF-8 • Módulo 11 • RFC 4180</span>
+            </div>
+            <h1>Templates CSV Validados para Importação em ERPs no Brasil</h1>
+            <p class="seo-lead">Baixe arquivos-modelo limpos para acelerar migrações e onboardings no TOTVS Protheus (SA1 e SB1), SAP Business One (OCRD via DTW) e Omie / Conta Azul — já conferidos pelo motor determinístico do DataConform com zero erros estruturais.</p>
+            <div class="seo-cta-row">
+              <a href="${escapeHtml(ctaHref)}" class="seo-btn seo-btn-primary">Validar minha planilha grátis</a>
+              <a href="/layouts-de-importacao-erp/" class="seo-btn seo-btn-secondary">Ver todos os 10 layouts de ERP</a>
+            </div>
+          </header>
+
+          <section class="seo-section">
+            <h2>Escolha e Baixe o Template CSV de Referência</h2>
+            <p>Todos os modelos abaixo utilizam delimitador ponto-e-vírgula (<code>;</code>), codificação UTF-8 e documentos fiscais fictícios aprovados no dígito verificador Módulo 11:</p>
+            <div class="seo-cards-grid">
+${cardsHtml}
+            </div>
+          </section>
+
+          <section class="seo-section">
+            <h2>Checklist Rápido Antes de Subir sua Planilha no ERP</h2>
+            <div class="seo-table-wrap">
+              <table class="seo-table">
+                <thead>
+                  <tr>
+                    <th>Ponto Crítico</th>
+                    <th>ERPs Mais Afetados</th>
+                    <th>Cuidado Prático Antes da Carga</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Zeros à esquerda (CNPJ / CEP)</strong></td>
+                    <td>Protheus, SAP B1, Omie, Conta Azul</td>
+                    <td>Nunca reabra o CSV com duplo clique no Excel sem formatar a coluna como Texto ou máscara <code>00000000000000</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Dígito verificador Módulo 11</strong></td>
+                    <td>Protheus (<code>A1_CGC</code>), SAP B1 (<code>LicTradNum</code>)</td>
+                    <td>Um único dígito inválido aborta o registro no ExecAuto/DTW. Para clientes do exterior no Protheus, utilize <code>A1_EST=EX</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cabeçalho duplo e linhas vazias</strong></td>
+                    <td>SAP Business One (DTW)</td>
+                    <td>Preserve a linha 1 técnica e a linha 2 descritiva, e elimine linhas vazias no fim da planilha para evitar <code>Argument 'Array' is Nothing</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Encoding UTF-8 e NCM 8 dígitos</strong></td>
+                    <td>Protheus (<code>SB1</code>), SAP B1 (<code>OITM</code>)</td>
+                    <td>Salve sempre como CSV UTF-8 para não corromper acentos e remova pontos ou traços do NCM (<code>B1_POSIPI</code> / <code>NcmCode</code>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="seo-section">
+            <h2>Ressalvas Técnicas e Independência de Marcas</h2>
+            <p>Estes arquivos-modelo são mantidos de forma independente pela equipe DataConform como referência comunitária e <strong>não representam endosso ou homologação oficial</strong> de TOTVS®, SAP®, Omie® ou ContaAzul®. Em ambientes TOTVS Protheus 12 (MVC), a rotina recomendada para clientes é <code>CRMA980</code> (substituindo o legado <code>MATA030</code>); em ambientes SAP Business One, confirme que cadastros dependentes como <code>GroupCode</code> já existam antes da importação. Execute sempre a primeira carga em base de homologação.</p>
+          </section>
+
+          <section class="seo-section">
+            <h2>Perguntas Frequentes sobre os Templates CSV</h2>
+            <div class="seo-faq-list">
+${faqsHtml}
+            </div>
+          </section>
+
+          <section class="seo-cta-banner">
+            <div>
+              <h2>Já preencheu sua planilha com dados reais? Audite antes de subir</h2>
+              <p>Teste gratuitamente no simulador do navegador (sem login e sem envio ao servidor) ou crie uma conta Starter gratuita com laudo executivo em PDF por linha e coluna.</p>
+            </div>
+            <div class="seo-cta-row">
+              <a href="${escapeHtml(ctaHref)}" class="seo-btn seo-btn-primary">Validar meu arquivo grátis</a>
+              <a href="/precos/" class="seo-btn seo-btn-secondary">Conhecer planos e limites</a>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+${renderFooter()}
+  </body>
+</html>`;
+}
+
 function buildSeoCss() {
   return `/* DataConform Static SEO Pages Shared Stylesheet */
 :root {
@@ -2015,6 +2223,11 @@ function main() {
   // 2. Write Hubs + Pricing
   generatedPages.push({
     ...writePageFile('layouts-de-importacao-erp', buildLayoutsHubHtml()),
+    priority: '0.9',
+    changefreq: 'weekly',
+  });
+  generatedPages.push({
+    ...writePageFile('templates-csv-erp', buildTemplatesPageHtml()),
     priority: '0.9',
     changefreq: 'weekly',
   });

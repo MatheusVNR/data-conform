@@ -3,3 +3,4 @@
 frontend/public/**/*.html linguist-generated=true
 frontend/public/seo.css linguist-generated=true
 frontend/public/sitemap.xml linguist-generated=true
+frontend/public/templates/*.csv linguist-generated=true
