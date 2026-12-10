@@ -49,7 +49,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
   const validateAndAddFiles = (incomingFiles: FileList | File[]): void => {
     setError(null);
     const fileArray: File[] = Array.from(incomingFiles);
-    const validExtensions: string[] = ['.csv', '.txt'];
+    const validExtensions: string[] = ['.csv', '.txt', '.xlsx'];
 
     const combinedCount: number = selectedFiles.length + fileArray.length;
     if (combinedCount > limits.maxConcurrentFiles) {
@@ -67,7 +67,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
       const isValidExt: boolean = validExtensions.some((ext: string) => lowerName.endsWith(ext));
 
       if (!isValidExt) {
-        setError(`O arquivo "${file.name}" não é suportado. Envie apenas arquivos .csv ou .txt.`);
+        setError(`O arquivo "${file.name}" não é suportado. Envie planilhas Excel (.xlsx) ou arquivos .csv / .txt.`);
         return;
       }
 
@@ -212,7 +212,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
       <div className="uploader-toolbar">
         <div className="uploader-limits-pills">
           <span className="limit-pill" title="Formatos de arquivo aceitos pelo motor de validação">
-            <FileTextIcon size={13} /> Formatos: <strong>.CSV</strong> ou <strong>.TXT</strong>
+            <FileTextIcon size={13} /> Formatos: <strong>.XLSX</strong>, <strong>.CSV</strong> ou <strong>.TXT</strong>
           </span>
           <span className="limit-pill" title="Tamanho máximo individual permitido pelo seu plano atual">
             <ScaleIcon size={13} /> Máx: <strong>{limits.maxFileSizeMb} MB / arquivo</strong>
@@ -272,7 +272,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
         <input
           ref={fileInputRef}
           type="file"
-          accept=".csv,.txt"
+          accept=".csv,.txt,.xlsx"
           multiple
           style={{ display: 'none' }}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -307,7 +307,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
           <h4>
             {isDragging
               ? 'Solte os arquivos aqui para anexar ao lote!'
-              : 'Arraste suas planilhas CSV para cá ou selecione os arquivos'}
+              : 'Arraste suas planilhas Excel (.xlsx) ou CSV para cá ou selecione os arquivos'}
           </h4>
           <p className="dropzone-subtitle">
             Perfil ativo: <strong>{erpPreset.moduleReference}</strong> • Detecção automática de delimitadores

@@ -1,9 +1,11 @@
 using System.Collections.Concurrent;
 using System.Text;
+using System.Xml;
 using Microsoft.EntityFrameworkCore;
 using DataConform.Application.Common.Interfaces;
 using DataConform.Application.Common.Models;
 using DataConform.Application.Common.Security;
+using DataConform.Application.Common.Spreadsheets;
 using DataConform.Application.Files.Dtos;
 using DataConform.Domain.Entities;
 using DataConform.Domain.Enums;
@@ -67,12 +69,13 @@ public class FileService : IFileService
 
         string safeFileName = Path.GetFileName(originalFileName);
         string extension = Path.GetExtension(safeFileName).ToLowerInvariant();
+        bool isXlsx = extension == ".xlsx";
 
-        if (extension != ".csv" && extension != ".txt")
+        if (extension != ".csv" && extension != ".txt" && !isXlsx)
         {
             return ServiceResult<ImportFileDto>.Failure(
                 ServiceErrorType.Validation,
-                "Formato de arquivo não suportado. Por favor, envie um arquivo delimitado .csv ou .txt.");
+                "Formato de arquivo não suportado. Envie uma planilha Excel (.xlsx) ou arquivo delimitado (.csv ou .txt).");
         }
 
         ImportProject? project = await _dbContext.ImportProjects
@@ -114,37 +117,92 @@ public class FileService : IFileService
         byte[] sniffBuffer = new byte[bufferCheckSize];
         int bytesRead = await fileStream.ReadAsync(sniffBuffer.AsMemory(0, bufferCheckSize), cancellationToken);
 
-        if (IsBinaryOrExecutable(sniffBuffer, bytesRead))
+        string storedFileName;
+        if (isXlsx)
         {
-            return ServiceResult<ImportFileDto>.Failure(
-                ServiceErrorType.Validation,
-                "Conteúdo binário ou executável detectado. O arquivo deve ser um documento de texto (.csv ou .txt).");
-        }
+            if (!XlsxToCsvConverter.HasZipSignature(sniffBuffer, bytesRead))
+            {
+                return ServiceResult<ImportFileDto>.Failure(
+                    ServiceErrorType.Validation,
+                    "O arquivo .xlsx enviado não possui estrutura Excel OpenXML válida (caso esteja no formato antigo .xls ou protegido por senha, salve como .xlsx sem senha ou .csv UTF-8).");
+            }
 
-        Stream streamToSave;
-        bool shouldDisposeStreamToSave = false;
-        if (fileStream.CanSeek)
-        {
-            fileStream.Position = 0;
-            streamToSave = fileStream;
+            try
+            {
+                using FileStream tempCsvStream = new FileStream(
+                    Path.GetTempFileName(),
+                    FileMode.Create,
+                    FileAccess.ReadWrite,
+                    FileShare.None,
+                    bufferSize: 8192,
+                    FileOptions.DeleteOnClose | FileOptions.Asynchronous);
+
+                if (fileStream.CanSeek)
+                {
+                    fileStream.Position = 0;
+                    await XlsxToCsvConverter.ConvertFirstSheetToCsvAsync(fileStream, tempCsvStream, cancellationToken);
+                }
+                else
+                {
+                    using FileStream tempXlsxStream = new FileStream(
+                        Path.GetTempFileName(),
+                        FileMode.Create,
+                        FileAccess.ReadWrite,
+                        FileShare.None,
+                        bufferSize: 8192,
+                        FileOptions.DeleteOnClose | FileOptions.Asynchronous);
+
+                    await tempXlsxStream.WriteAsync(sniffBuffer.AsMemory(0, bytesRead), cancellationToken);
+                    await fileStream.CopyToAsync(tempXlsxStream, cancellationToken);
+                    tempXlsxStream.Position = 0;
+
+                    await XlsxToCsvConverter.ConvertFirstSheetToCsvAsync(tempXlsxStream, tempCsvStream, cancellationToken);
+                }
+
+                tempCsvStream.Position = 0;
+                string csvStorageName = Path.ChangeExtension(safeFileName, ".csv");
+                storedFileName = await _fileStorage.SaveFileAsync(tempCsvStream, csvStorageName, cancellationToken);
+            }
+            catch (Exception ex) when (ex is InvalidDataException || ex is XmlException)
+            {
+                return ServiceResult<ImportFileDto>.Failure(
+                    ServiceErrorType.Validation,
+                    "Não foi possível ler a planilha .xlsx enviada. Verifique se o arquivo não está corrompido ou protegido por senha.");
+            }
         }
         else
         {
-            MemoryStream prefixStream = new MemoryStream(sniffBuffer, 0, bytesRead, writable: false);
-            streamToSave = new PrefixStream(prefixStream, fileStream, leaveOpen: true);
-            shouldDisposeStreamToSave = true;
-        }
-
-        string storedFileName;
-        try
-        {
-            storedFileName = await _fileStorage.SaveFileAsync(streamToSave, safeFileName, cancellationToken);
-        }
-        finally
-        {
-            if (shouldDisposeStreamToSave)
+            if (IsBinaryOrExecutable(sniffBuffer, bytesRead))
             {
-                streamToSave.Dispose();
+                return ServiceResult<ImportFileDto>.Failure(
+                    ServiceErrorType.Validation,
+                    "Conteúdo binário ou executável detectado. O arquivo deve ser um documento de texto (.csv ou .txt) ou planilha Excel (.xlsx).");
+            }
+
+            Stream streamToSave;
+            bool shouldDisposeStreamToSave = false;
+            if (fileStream.CanSeek)
+            {
+                fileStream.Position = 0;
+                streamToSave = fileStream;
+            }
+            else
+            {
+                MemoryStream prefixStream = new MemoryStream(sniffBuffer, 0, bytesRead, writable: false);
+                streamToSave = new PrefixStream(prefixStream, fileStream, leaveOpen: true);
+                shouldDisposeStreamToSave = true;
+            }
+
+            try
+            {
+                storedFileName = await _fileStorage.SaveFileAsync(streamToSave, safeFileName, cancellationToken);
+            }
+            finally
+            {
+                if (shouldDisposeStreamToSave)
+                {
+                    streamToSave.Dispose();
+                }
             }
         }
 

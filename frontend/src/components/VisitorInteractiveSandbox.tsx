@@ -3,6 +3,7 @@ import type { ChangeEvent, FC } from 'react';
 import type { ValidationIssueDto, ValidationReportDto } from '../types';
 import { getErpPreset } from '../types';
 import { isValidBrazilianDocument } from '../utils/documentValidator';
+import { parseXlsxToCsvLines } from '../utils/xlsxPreviewParser';
 import { trackEvent } from '../utils/analytics';
 import { ArrowRightIcon, FileTextIcon } from './Icons';
 
@@ -597,6 +598,7 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
 
   const [customLines, setCustomLines] = useState<string[] | null>(null);
   const [customReport, setCustomReport] = useState<ValidationReportDto | null>(null);
+  const [localFileError, setLocalFileError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const scenario: SandboxErpScenario = SANDBOX_SCENARIOS[selectedIndex] ?? SANDBOX_SCENARIOS[0];
@@ -609,6 +611,7 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
     setSelectedIndex(idx);
     setCustomLines(null);
     setCustomReport(null);
+    setLocalFileError(null);
     const target: SandboxErpScenario = SANDBOX_SCENARIOS[idx] ?? SANDBOX_SCENARIOS[0];
     trackEvent('sandbox_started', {
       scenarioId: target.erpKey,
@@ -649,17 +652,12 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
       'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO', 'EX',
     ]);
 
-    const reader: FileReader = new FileReader();
-    reader.onload = () => {
-      const text: string = typeof reader.result === 'string' ? reader.result.replace(/^\uFEFF/, '') : '';
-      const rawLines: string[] = text
-        .replace(/\r\n/g, '\n')
-        .replace(/\r/g, '\n')
-        .split('\n')
-        .map((l: string) => l.trim())
-        .filter((l: string) => l.length > 0);
-
-      if (rawLines.length === 0) return;
+    const processParsedLines = (rawLines: string[]): void => {
+      if (rawLines.length === 0) {
+        setLocalFileError('A planilha selecionada está vazia.');
+        return;
+      }
+      setLocalFileError(null);
 
       const headerLine: string = rawLines[0];
       const delimiter: string = headerLine.includes('\t') ? '\t' : headerLine.includes(';') ? ';' : ',';
@@ -957,7 +955,37 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
         issueCount: issues.length,
       });
     };
-    reader.readAsText(file, 'utf-8');
+
+    const isXlsxFile: boolean = file.name.toLowerCase().endsWith('.xlsx');
+    if (isXlsxFile) {
+      file
+        .arrayBuffer()
+        .then((buf: ArrayBuffer) => parseXlsxToCsvLines(buf, 105))
+        .then((lines: string[]) => {
+          processParsedLines(lines);
+        })
+        .catch((err: unknown) => {
+          const msg: string =
+            err instanceof Error
+              ? err.message
+              : 'Não foi possível ler a planilha .xlsx selecionada.';
+          setLocalFileError(msg);
+        });
+    } else {
+      const reader: FileReader = new FileReader();
+      reader.onload = () => {
+        const text: string =
+          typeof reader.result === 'string' ? reader.result.replace(/^\uFEFF/, '') : '';
+        const rawLines: string[] = text
+          .replace(/\r\n/g, '\n')
+          .replace(/\r/g, '\n')
+          .split('\n')
+          .map((l: string) => l.trim())
+          .filter((l: string) => l.length > 0);
+        processParsedLines(rawLines);
+      };
+      reader.readAsText(file, 'utf-8');
+    }
     e.target.value = '';
   };
 
@@ -968,7 +996,7 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
           <span className="sandbox-eyebrow">AMBIENTE INTERATIVO DE VALIDAÇÃO</span>
           <h2>Simulador de Homologação Ao Vivo</h2>
           <p className="section-subtitle">
-            Selecione um ERP abaixo ou carregue uma amostra da sua própria planilha CSV para inspecionar erros fiscais e cadastrais instantaneamente no navegador.
+            Selecione um ERP abaixo ou carregue uma amostra da sua própria planilha Excel (.xlsx) ou CSV para inspecionar erros fiscais e cadastrais instantaneamente no navegador.
           </p>
         </div>
 
@@ -994,7 +1022,7 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
         <div className="sandbox-pane sandbox-input-pane">
           <div className="sandbox-pane-header">
             <div className="pane-header-title-wrap">
-              <span className="pane-step-badge">1. Entrada Bruta (.CSV)</span>
+              <span className="pane-step-badge">1. Entrada Bruta (.CSV / .XLSX)</span>
               <span className="pane-mobile-swipe-hint">⟷ Arraste p/ ver colunas</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1004,7 +1032,7 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".csv,.txt"
+                accept=".csv,.txt,.xlsx"
                 style={{ display: 'none' }}
                 onChange={handleLocalFileChange}
               />
@@ -1012,12 +1040,17 @@ export const VisitorInteractiveSandbox: FC<VisitorInteractiveSandboxProps> = ({
                 type="button"
                 className="btn btn-outline btn-xs"
                 onClick={() => fileInputRef.current?.click()}
-                title="Testar rapidamente até 100 linhas de um arquivo CSV do seu computador sem enviar ao servidor"
+                title="Testar rapidamente até 100 linhas de uma planilha Excel (.xlsx) ou CSV do seu computador sem enviar ao servidor"
               >
-                Testar Meu CSV
+                Testar Meu CSV / Excel
               </button>
             </div>
           </div>
+          {localFileError && (
+            <div className="inline-alert-error" style={{ margin: '8px 12px 0' }}>
+              <span>{localFileError}</span>
+            </div>
+          )}
           <div className="sandbox-code-box">
             {activeLines.map((line: string, lineIdx: number) => {
               const isHeader: boolean = lineIdx === 0;
